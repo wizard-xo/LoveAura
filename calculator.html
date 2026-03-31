@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Calculator – LoveAura</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <div class="page-header">
+    <h1 data-aos="fade-down">Love Calculator 💯</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Discover your compatibility with someone special</p>
+  </div>
+
+  <section class="calculator-section">
+    <div class="calc-card" data-aos="zoom-in">
+
+      <div style="font-family: var(--font-fancy); font-size: 3rem; margin-bottom: 1rem;">💘</div>
+      <h2 style="font-family: var(--font-fancy); font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem;">Are You Compatible?</h2>
+      <p style="color: var(--text-light); margin-bottom: 2rem; font-size: 0.95rem;">Enter two names to see how much love there is between you</p>
+
+      <div class="calc-inputs">
+        <div class="calc-input-group">
+          <span class="calc-input-icon">👤</span>
+          <input type="text" id="name1" placeholder="Your name..." maxlength="30" />
+        </div>
+
+        <div class="calc-vs">💕</div>
+
+        <div class="calc-input-group">
+          <span class="calc-input-icon">💑</span>
+          <input type="text" id="name2" placeholder="Their name..." maxlength="30" />
+        </div>
+      </div>
+
+      <button class="btn-primary" id="calc-btn" style="width: 100%; justify-content: center; font-size: 1.05rem;">
+        💖 Calculate Love
+      </button>
+
+      <div id="calc-error" style="color:#e74c3c; font-size:0.85rem; margin-top:0.8rem; display:none;">Please enter both names! 💕</div>
+
+      <!-- RESULT -->
+      <div class="calc-result" id="calc-result">
+        <div class="calc-names" id="calc-names">Name 1 & Name 2</div>
+
+        <!-- SVG Circle Progress -->
+        <div class="circle-progress-wrapper">
+          <svg viewBox="0 0 160 160" width="160" height="160">
+            <defs>
+              <linearGradient id="calcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff4d6d"/>
+                <stop offset="100%" stop-color="#ff8fa3"/>
+              </linearGradient>
+            </defs>
+            <circle class="circle-bg" cx="80" cy="80" r="70"/>
+            <circle class="circle-fill" id="circle-fill" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="circle-text">
+            <div class="circle-percent" id="circle-percent">0%</div>
+            <div class="circle-label">Love Match</div>
+          </div>
+        </div>
+
+        <div class="calc-message" id="calc-message">You are made for each other! 💕</div>
+
+        <!-- Progress bar as backup visual -->
+        <div style="margin: 1.5rem 0; background: var(--bg2); border-radius: 50px; height: 12px; overflow: hidden;">
+          <div id="progress-bar-fill" style="height:100%; width:0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius:50px; transition: width 1.5s cubic-bezier(.4,0,.2,1);"></div>
+        </div>
+
+        <div id="love-emoji-row" style="font-size: 2rem; letter-spacing: 4px; margin: 1rem 0;"></div>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+          <button class="btn-primary" id="recalc-btn">🔄 Try Again</button>
+          <button class="btn-copy" id="share-calc-btn">📋 Copy Result</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FUN SECTION -->
+  <section style="padding: 60px 2rem; max-width: 900px; margin: 0 auto; position: relative; z-index:1;">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Love Compatibility Signs</h2>
+      <p>What your love percentage really means</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem;" data-aos="fade-up" data-aos-delay="100">
+      <div style="background: var(--white); border-radius: var(--radius); padding: 1.5rem; text-align:center; box-shadow: 0 4px 16px rgba(255,77,109,0.07); border: 1px solid rgba(255,77,109,0.1);">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">💙</div>
+        <div style="font-family:var(--font-fancy); color: var(--primary); font-size:1.2rem;">0–30%</div>
+        <p style="font-size:0.85rem; color:var(--text-light); margin-top:0.3rem;">Just getting started! Friendship could be the foundation.</p>
+      </div>
+      <div style="background: var(--white); border-radius: var(--radius); padding: 1.5rem; text-align:center; box-shadow: 0 4px 16px rgba(255,77,109,0.07); border: 1px solid rgba(255,77,109,0.1);">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">💛</div>
+        <div style="font-family:var(--font-fancy); color: var(--primary); font-size:1.2rem;">31–55%</div>
+        <p style="font-size:0.85rem; color:var(--text-light); margin-top:0.3rem;">There's a spark here! Worth exploring further.</p>
+      </div>
+      <div style="background: var(--white); border-radius: var(--radius); padding: 1.5rem; text-align:center; box-shadow: 0 4px 16px rgba(255,77,109,0.07); border: 1px solid rgba(255,77,109,0.1);">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🧡</div>
+        <div style="font-family:var(--font-fancy); color: var(--primary); font-size:1.2rem;">56–75%</div>
+        <p style="font-size:0.85rem; color:var(--text-light); margin-top:0.3rem;">Great compatibility! Love is definitely in the air.</p>
+      </div>
+      <div style="background: var(--white); border-radius: var(--radius); padding: 1.5rem; text-align:center; box-shadow: 0 4px 16px rgba(255,77,109,0.07); border: 1px solid rgba(255,77,109,0.1);">
+        <div style="font-size:2.5rem; margin-bottom:0.5rem;">❤️</div>
+        <div style="font-family:var(--font-fancy); color: var(--primary); font-size:1.2rem;">76–100%</div>
+        <p style="font-size:0.85rem; color:var(--text-light); margin-top:0.3rem;">Soulmates! You were literally made for each other. 💖</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">💖 LoveAura</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a> <a href="calculator.html">Calculator</a> <a href="quiz.html">Quiz</a> <a href="love.html">Generator</a>
+    </div>
+    <p>Created with <span class="heart">❤️</span> by <strong>Shubham</strong></p>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // =============================================
+    // LOVE CALCULATOR LOGIC
+    // =============================================
+    function calculateLove(name1, name2) {
+      // Deterministic-ish but fun calculation based on names
+      const combined = (name1 + name2).toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < combined.length; i++) {
+        hash = ((hash << 5) - hash) + combined.charCodeAt(i);
+        hash |= 0;
+      }
+      // Map to 25–99 range for fun results
+      const base = Math.abs(hash) % 75 + 25;
+      return base;
+    }
+
+    function getLoveMessage(pct) {
+      if (pct >= 90) return { msg: "💖 A match made in heaven! You two are absolutely perfect for each other!", emojis: "❤️❤️❤️❤️❤️" };
+      if (pct >= 75) return { msg: "💕 Amazing compatibility! Love is definitely in the air between you two.", emojis: "❤️❤️❤️❤️💫" };
+      if (pct >= 60) return { msg: "🌸 Great match! There's beautiful chemistry waiting to be explored.", emojis: "❤️❤️❤️💛✨" };
+      if (pct >= 45) return { msg: "💛 A good connection! With a little effort, this could bloom beautifully.", emojis: "❤️❤️💛💙✨" };
+      if (pct >= 30) return { msg: "💙 Interesting pair! There's potential here — give it a chance!", emojis: "❤️💛💙💙✨" };
+      return { msg: "🌈 Opposites attract! Your differences could be your greatest strength.", emojis: "💙💙💙💙✨" };
+    }
+
+    document.getElementById('calc-btn').addEventListener('click', () => {
+      const n1 = document.getElementById('name1').value.trim();
+      const n2 = document.getElementById('name2').value.trim();
+      const errEl = document.getElementById('calc-error');
+
+      if (!n1 || !n2) {
+        errEl.style.display = 'block';
+        setTimeout(() => errEl.style.display = 'none', 3000);
+        return;
+      }
+      errEl.style.display = 'none';
+
+      const pct = calculateLove(n1, n2);
+      const { msg, emojis } = getLoveMessage(pct);
+
+      // Show result
+      document.getElementById('calc-names').innerHTML = `<span>${n1}</span> & <span>${n2}</span>`;
+      document.getElementById('calc-message').textContent = msg;
+      document.getElementById('love-emoji-row').textContent = emojis;
+      document.getElementById('calc-result').classList.add('active');
+
+      // Animate circle
+      const circumference = 2 * Math.PI * 70; // 440
+      const offset = circumference - (pct / 100) * circumference;
+      const circle = document.getElementById('circle-fill');
+      const percentEl = document.getElementById('circle-percent');
+      const barFill = document.getElementById('progress-bar-fill');
+
+      // Reset first
+      circle.style.strokeDashoffset = circumference;
+      percentEl.textContent = '0%';
+      barFill.style.width = '0%';
+
+      // Animate
+      setTimeout(() => {
+        circle.style.strokeDashoffset = offset;
+        barFill.style.width = pct + '%';
+        // Count up
+        let current = 0;
+        const step = pct / 60;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, pct);
+          percentEl.textContent = Math.round(current) + '%';
+          if (current >= pct) clearInterval(timer);
+        }, 25);
+      }, 100);
+
+      // Scroll to result
+      document.getElementById('calc-result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('recalc-btn').addEventListener('click', () => {
+      document.getElementById('calc-result').classList.remove('active');
+      document.getElementById('name1').value = '';
+      document.getElementById('name2').value = '';
+      document.getElementById('name1').focus();
+    });
+
+    document.getElementById('share-calc-btn').addEventListener('click', () => {
+      const n1 = document.getElementById('name1').value.trim();
+      const n2 = document.getElementById('name2').value.trim();
+      const pct = calculateLove(n1, n2);
+      const text = `💖 Love Calculator Result: ${n1} & ${n2} = ${pct}% compatibility! 💕 Check out LoveAura!`;
+      copyToClipboard(text);
+      showCopyToast('💕 Result copied!');
+    });
+
+    // Allow Enter key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('calc-btn').click();
+    });
+  </script>
+</body>
+</html>
