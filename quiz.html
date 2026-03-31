@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Quiz – LoveAura</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+</head>
+<body>
+
+  <div id="nav-placeholder"></div>
+
+  <div class="page-header">
+    <h1 data-aos="fade-down">Love Quiz 💌</h1>
+    <p data-aos="fade-up" data-aos-delay="200">Discover what kind of lover you truly are</p>
+  </div>
+
+  <section class="quiz-section">
+    <div class="quiz-container" data-aos="zoom-in">
+
+      <!-- Progress -->
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+
+      <!-- Question area -->
+      <div id="quiz-area">
+        <div class="quiz-question-num" id="question-num">Question 1 of 10</div>
+        <div class="quiz-question" id="question-text">Loading...</div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-footer">
+          <span id="quiz-score-inline" style="color: var(--text-light); font-size: 0.88rem;">Score: 0</span>
+          <button class="btn-primary" id="next-btn" style="display:none;">Next →</button>
+        </div>
+      </div>
+
+      <!-- Result area -->
+      <div class="quiz-result" id="quiz-result">
+        <span class="result-emoji" id="result-emoji">💖</span>
+        <div class="result-title" id="result-title">Love Expert!</div>
+        <div class="result-score" id="result-score">8/10</div>
+        <div class="result-message" id="result-message">You are deeply in touch with your romantic side...</div>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+          <button class="btn-primary" id="restart-btn">🔄 Play Again</button>
+          <a href="love.html" class="btn-outline">💬 Get Love Message</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">💖 LoveAura</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a> <a href="quiz.html">Quiz</a> <a href="love.html">Generator</a> <a href="calculator.html">Calculator</a>
+    </div>
+    <p>Created with <span class="heart">❤️</span> by <strong>Shubham</strong></p>
+  </footer>
+
+  <script src="js/nav.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // =============================================
+    // QUIZ DATA
+    // =============================================
+    const questions = [
+      {
+        q: "What's the most romantic gesture you can do for your partner?",
+        options: [
+          { text: "💐 Surprise them with flowers", points: 3 },
+          { text: "✉️ Write them a heartfelt letter", points: 4 },
+          { text: "🍕 Cook their favorite meal", points: 3 },
+          { text: "🎁 Buy them an expensive gift", points: 1 }
+        ]
+      },
+      {
+        q: "On a perfect date, where would you go?",
+        options: [
+          { text: "🌅 A sunset beach walk", points: 4 },
+          { text: "🍽️ A fancy restaurant", points: 2 },
+          { text: "🎬 Movie night at home", points: 3 },
+          { text: "🎡 An amusement park", points: 3 }
+        ]
+      },
+      {
+        q: "How do you best express your love?",
+        options: [
+          { text: "💬 Words of affirmation", points: 4 },
+          { text: "🤗 Physical touch (hugs!)", points: 3 },
+          { text: "🎁 Giving thoughtful gifts", points: 2 },
+          { text: "⏰ Spending quality time", points: 4 }
+        ]
+      },
+      {
+        q: "What song would you dedicate to your love?",
+        options: [
+          { text: "🎵 A classic love ballad", points: 4 },
+          { text: "🎸 An upbeat pop song", points: 2 },
+          { text: "🎹 A soft piano melody", points: 3 },
+          { text: "🎤 Whatever they like!", points: 4 }
+        ]
+      },
+      {
+        q: "If your love was a color, it would be...",
+        options: [
+          { text: "❤️ Deep Red – passionate and intense", points: 4 },
+          { text: "🩷 Soft Pink – gentle and sweet", points: 3 },
+          { text: "💛 Golden Yellow – warm and joyful", points: 3 },
+          { text: "💜 Purple – mysterious and deep", points: 2 }
+        ]
+      },
+      {
+        q: "How important is communication in a relationship?",
+        options: [
+          { text: "Absolutely essential, it's everything", points: 4 },
+          { text: "Very important, but actions matter more", points: 3 },
+          { text: "Sometimes actions speak louder", points: 2 },
+          { text: "I prefer silence and mystery", points: 1 }
+        ]
+      },
+      {
+        q: "What do you value most in a partner?",
+        options: [
+          { text: "💡 Intelligence and wit", points: 3 },
+          { text: "😂 A great sense of humor", points: 3 },
+          { text: "💖 Kindness and empathy", points: 4 },
+          { text: "💪 Ambition and drive", points: 2 }
+        ]
+      },
+      {
+        q: "When things get tough in love, you...",
+        options: [
+          { text: "Talk it through calmly", points: 4 },
+          { text: "Give each other space, then reconnect", points: 3 },
+          { text: "Seek advice from close friends", points: 2 },
+          { text: "Try to fix everything immediately", points: 2 }
+        ]
+      },
+      {
+        q: "Your dream anniversary celebration is...",
+        options: [
+          { text: "✈️ A surprise trip to Paris", points: 3 },
+          { text: "🕯️ An intimate dinner at home", points: 4 },
+          { text: "🎉 A party with friends & family", points: 2 },
+          { text: "🌿 A peaceful nature retreat", points: 3 }
+        ]
+      },
+      {
+        q: "Love, in one word, is...",
+        options: [
+          { text: "💫 Magic", points: 4 },
+          { text: "🏋️ Work", points: 3 },
+          { text: "🎭 Adventure", points: 3 },
+          { text: "🌈 Everything", points: 4 }
+        ]
+      }
+    ];
+
+    // =============================================
+    // QUIZ LOGIC
+    // =============================================
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      answered = false;
+      document.getElementById('next-btn').style.display = 'none';
+
+      const q = questions[currentQ];
+      document.getElementById('question-num').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+      document.getElementById('question-text').textContent = q.q;
+      document.getElementById('progress-fill').style.width = `${(currentQ / questions.length) * 100}%`;
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.innerHTML = `<span class="option-icon">${['A', 'B', 'C', 'D'][idx]}</span> ${opt.text}`;
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          btn.classList.add('selected');
+          score += opt.points;
+          document.getElementById('quiz-score-inline').textContent = `Score: ${score}`;
+          document.getElementById('next-btn').style.display = 'inline-flex';
+
+          // Disable all options
+          optionsEl.querySelectorAll('.quiz-option').forEach(b => b.style.opacity = '0.5');
+          btn.style.opacity = '1';
+        });
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function showResult() {
+      document.getElementById('quiz-area').style.display = 'none';
+      const result = document.getElementById('quiz-result');
+      result.classList.add('active');
+      document.getElementById('progress-fill').style.width = '100%';
+
+      const maxScore = questions.length * 4;
+      const pct = Math.round((score / maxScore) * 100);
+      document.getElementById('result-score').textContent = `${pct}%`;
+
+      let emoji, title, msg;
+      if (pct >= 85) {
+        emoji = '💖'; title = 'The True Romantic!';
+        msg = `With a score of ${pct}%, you are a hopeless romantic in the most beautiful way. You pour your heart and soul into love, and your partner is incredibly lucky. You value deep connection, meaningful gestures, and emotional intimacy above all else.`;
+      } else if (pct >= 65) {
+        emoji = '💕'; title = 'Loving Dreamer!';
+        msg = `A wonderful score of ${pct}%! You have a beautifully balanced approach to love — you dream big but also stay grounded. You understand that love requires both romance and real-world effort. Keep nurturing those connections!`;
+      } else if (pct >= 45) {
+        emoji = '💛'; title = 'Practical Lover!';
+        msg = `You scored ${pct}% — you see love as a partnership built on trust and mutual respect. While you might not be the most extravagant romantic, your steady and reliable love is deeply valued by those who know you.`;
+      } else {
+        emoji = '💙'; title = 'Love Explorer!';
+        msg = `You scored ${pct}%. You're still discovering your own love language, and that's perfectly okay! Every journey in love is unique. Keep an open heart and let love surprise you in all its forms.`;
+      }
+
+      document.getElementById('result-emoji').textContent = emoji;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-message').textContent = msg;
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      currentQ++;
+      if (currentQ >= questions.length) {
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      currentQ = 0; score = 0;
+      document.getElementById('quiz-result').classList.remove('active');
+      document.getElementById('quiz-area').style.display = 'block';
+      document.getElementById('quiz-score-inline').textContent = 'Score: 0';
+      renderQuestion();
+    });
+
+    // Start
+    document.addEventListener('DOMContentLoaded', renderQuestion);
+  </script>
+</body>
+</html>
