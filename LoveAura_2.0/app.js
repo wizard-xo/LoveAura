@@ -607,7 +607,7 @@ window.updateRelTimer = function() {
 // ===== SECRET LETTER =====
 window.unlockLetter = function() {
   const pass = document.getElementById('secretPassword').value;
-  const correct = 'shubham';
+  const correct = 'revathynila';
 
   if (pass.toLowerCase() === correct) {
     document.getElementById('secretLock').classList.add('hidden');
