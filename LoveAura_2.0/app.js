@@ -166,7 +166,7 @@ function initTyping() {
   const el = document.getElementById('typingText');
   const words = [
     'Magic of Love ❤️',
-    'LoveAura ✨',
+    'LoveBeat ✨',
     'Beauty of Romance 💕',
     'Warmth Within 🌹',
     'Forever Together 💑'
@@ -433,7 +433,7 @@ window.copyContent = function() {
 window.shareContent = function() {
   const text = document.getElementById('genText').textContent;
   if (navigator.share) {
-    navigator.share({ title: 'LoveAura ❤️', text: text });
+    navigator.share({ title: 'LoveBeat ❤️', text: text });
   } else {
     window.copyContent();
   }
@@ -865,5 +865,5 @@ window.addEventListener('load', () => {
   initRelationshipTimer();
 });
 
-console.log('%c❤️ LoveAura by Shubham Narware ❤️', 'color: #ff4d6d; font-size: 20px; font-weight: bold; font-family: cursive;');
+console.log('%c❤️ LoveBeat by Nova ❤️', 'color: #ff4d6d; font-size: 20px; font-weight: bold; font-family: cursive;');
 console.log('%cBuilt with every heartbeat 💖', 'color: #ff8fa3; font-size: 14px;');
