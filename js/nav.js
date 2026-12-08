@@ -5,7 +5,7 @@
 const NAV_HTML = `
 <nav class="navbar">
   <a href="index.html" class="navbar-logo">
-    <span>💖</span> LoveAura
+    <span>💖</span> LoveBeat
   </a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
